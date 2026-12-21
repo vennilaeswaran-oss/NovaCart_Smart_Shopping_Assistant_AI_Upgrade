@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaCart is a smart shopping assistant demo with product discovery, comparison, wishlist and a local shopping chatbot.">
+  <title>NovaCart — Smart Shopping Assistant</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>nova<span class="brand-light">cart</span></span></a>
+    <nav><a class="active" href="#discover">Discover</a><a href="#tools">Smart tools</a><a href="#nova-ai">Nova AI</a></nav>
+    <a class="cart-pill" href="cart.html">Your bag <span id="cartCount">0</span></a>
+  </header>
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR PERSONAL SHOPPING COMPANION</div>
+        <h1>Shop smarter.<br><span>Choose better.</span></h1>
+        <p>Tell us what you need and your budget. NovaCart helps you discover products, compare choices and shop with confidence.</p>
+        <a class="primary-link" href="#finder">Find my match <span>↗</span></a>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-product"><div class="product-glow"></div><div class="headphone"><div class="headband"></div><div class="ear ear-left"></div><div class="ear ear-right"></div></div></div>
+        <div class="float-card float-top"><span class="float-icon">✦</span><span><b>Smart picks</b><small>Made around your needs</small></span></div>
+        <div class="float-card float-bottom"><span class="rating">★ 4.8</span><span><b>Good value</b><small>Quality meets budget</small></span></div>
+      </div>
+    </section>
+
+    <section class="finder panel" id="finder">
+      <div class="section-heading"><div><div class="eyebrow">LET'S GET STARTED</div><h2>Find your product</h2></div><span class="step-label">01 <i>—</i> 03</span></div>
+      <div class="controls">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search headphones, laptops, bottles..."></label>
+        <label class="field"><span>Category</span><select id="category"><option value="All">All categories</option><option>Electronics</option><option>Accessories</option><option>Home</option><option>Study</option></select></label>
+        <label class="field"><span>Maximum budget</span><select id="budget"><option value="999999">Any budget</option><option value="1000">Under ₹1,000</option><option value="3000">Under ₹3,000</option><option value="10000">Under ₹10,000</option><option value="30000">Under ₹30,000</option></select></label>
+        <label class="field"><span>Sort by</span><select id="sort"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+      </div>
+      <div class="results-head"><div><h3>Curated for you</h3><p id="resultCount">Showing all products</p></div><button class="reset-btn" id="resetBtn">Reset filters ↺</button></div>
+      <div class="product-grid" id="productGrid"></div><div class="empty-state" id="emptyState" hidden>No products found. Try changing your search or budget.</div>
+    </section>
+
+    <section class="feature-grid" id="tools">
+      <article class="panel feature-card">
+        <div class="eyebrow">01 · YOUR SHORTLIST</div><h2>Wishlist <span class="feature-icon">♡</span></h2>
+        <p>Keep products you want to revisit. Your saved list stays in this browser.</p>
+        <div id="wishlistItems" class="mini-list"><p class="muted-note">Tap ♡ on a product to save it here.</p></div>
+      </article>
+      <article class="panel feature-card">
+        <div class="eyebrow">02 · SIDE BY SIDE</div><h2>Product comparison <span class="feature-icon">⇄</span></h2>
+        <p>Select up to three products using the Compare button on each product card.</p>
+        <div id="compareItems" class="mini-list"><p class="muted-note">Your comparison list will appear here.</p></div>
+        <div id="compareTable" class="compare-table"></div>
+      </article>
+      <article class="panel feature-card budget-card">
+        <div class="eyebrow">03 · MAKE IT COUNT</div><h2>Smart budget picks <span class="feature-icon">✦</span></h2>
+        <p>Enter a budget to find matching products and a value pick.</p>
+        <div class="budget-entry"><span>₹</span><input id="smartBudget" type="number" min="1" placeholder="Your budget"><button id="budgetFind">Find picks</button></div>
+        <div id="budgetResults" class="mini-list"><p class="muted-note">Your recommendations will show here.</p></div>
+      </article>
+      <article class="panel feature-card">
+        <div class="eyebrow">04 · YOUR ACTIVITY</div><h2>Shopping insights <span class="feature-icon">▥</span></h2>
+        <p>A quick view of your activity in this demo.</p>
+        <div class="insight-stats"><div><b id="insightCart">0</b><span>Cart items</span></div><div><b id="insightWish">0</b><span>Wishlist</span></div><div><b id="insightSpend">₹0</b><span>Cart value</span></div></div>
+        <p id="insightMessage" class="muted-note">Add or save a product to see your shopping insights.</p>
+      </article>
+    </section>
+
+    <section class="panel ai-section" id="nova-ai">
+      <div class="ai-intro"><div class="eyebrow">05 · YOUR SHOPPING SIDEKICK</div><h2>Meet <span>Nova AI.</span></h2><p>Ask about products, prices, budgets or what to choose. Nova can help using the sample product catalogue built into this demo.</p><div class="ai-chip-row"><span>“Best rated product?”</span><span>“Show study items under ₹1,000”</span><span>“What can I buy for ₹2,000?”</span></div></div>
+      <div class="chat-panel"><div class="chat-head"><div class="ai-avatar">✦</div><div><b>Nova Assistant</b><small><i></i> Online · Demo assistant</small></div><button id="clearChat" title="Clear chat">↻</button></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble bot">Hi! I'm Nova, your shopping assistant. Tell me your budget or what you're looking for. ✨</div></div>
+        <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask Nova anything about shopping..."><button type="submit">Send ↗</button></form>
+        <p class="chat-note">This is a local rule-based demo assistant. It does not connect to ChatGPT or an online AI service.</p>
+      </div>
+    </section>
+
+    <section class="bottom-grid" id="how">
+      <div class="why-card panel"><div class="eyebrow">WHY NOVACART</div><h2>Less scrolling.<br><span>More confidence.</span></h2><p>Discover, compare and shortlist sample products in one simple place.</p><div class="benefits"><div><span>01</span><b>Budget-friendly picks</b></div><div><span>02</span><b>Quick comparisons</b></div><div><span>03</span><b>Personal shopping assistant</b></div></div></div>
+      <div class="bag-card panel"><div class="section-heading"><div><div class="eyebrow">YOUR SHOPPING SPACE</div><h2>Cart, made simple</h2></div><span class="bag-icon">⌑</span></div><p class="muted-note">Add products while browsing. Your selected items, quantities and order summary are available on a separate cart page.</p><a class="checkout-btn" href="cart.html">Open shopping cart ↗</a><p class="fine-print">Your cart is saved in this browser</p></div>
+    </section>
+    <footer><a class="brand" href="#"><span class="brand-mark">N</span><span>nova<span class="brand-light">cart</span></span></a><span>Designed to make everyday shopping simpler.</span><span>© 2026 NovaCart</span></footer>
+  </main>
+  <div class="toast" id="toast"></div><script src="script.js"></script>
+</body></html>
